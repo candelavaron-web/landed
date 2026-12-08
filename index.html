@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landed — your first 30 days in Taiwan</title>
+<meta name="description" content="Landed turns arriving in Taiwan into one checklist: only the tasks that apply to you, each with a real date counted from the day you land, kept up to date by the international office.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/landed.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310594b'/%3E%3Cpath d='M7 21h18' stroke='%23d98a1f' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M9 17.5 23.5 9l-2 6.5L9 17.5z' fill='white'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container">
+    <a class="brand" href="#guide">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#10594b"/>
+        <path d="M7 21h18" stroke="#d98a1f" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M9 17.5 23.5 9l-2 6.5L9 17.5z" fill="white"/>
+      </svg>
+      <span>Landed<small><span lang="en">First 30 days · Taiwan</span><span lang="zh-Hant">在台前 30 天</span></small></span>
+    </a>
+    <span class="spacer"></span>
+    <div class="topbar-actions">
+      <span class="chip" id="role-chip" hidden></span>
+      <button class="btn btn-ghost btn-sm" type="button" id="lang-toggle">
+        <span lang="en">中文</span><span lang="zh-Hant">EN</span>
+      </button>
+      <a class="btn btn-outline btn-sm" href="/office" id="office-link" hidden>
+        <span lang="en">Back office</span><span lang="zh-Hant">後台</span>
+      </a>
+      <button class="btn btn-primary btn-sm" type="button" id="auth-btn">
+        <span lang="en">Sign in</span><span lang="zh-Hant">登入</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ PUBLIC GUIDE (what a visitor sees) ============ -->
+  <section id="view-guide">
+    <div class="hero">
+      <div class="container">
+        <span class="eyebrow"><span lang="en">Fu Jen imMBA · final project</span><span lang="zh-Hant">輔仁大學 imMBA ・ 期末專題</span></span>
+        <h1><span lang="en">You just landed. Now what?</span><span lang="zh-Hant">你剛落地，然後呢？</span></h1>
+        <p class="lead">
+          <span lang="en">Landed turns your first thirty days in Taiwan into one checklist. You answer five questions, and you get only the tasks that apply to you — each one with a real date, counted from the day you land.</span>
+          <span lang="zh-Hant">Landed 把你在台灣的前三十天整理成一份清單。回答五個問題，只會看到與你有關的事項，而且每一項都有從你抵達日起算的真實日期。</span>
+        </p>
+        <div class="btn-row">
+          <button class="btn btn-primary" type="button" id="cta-start">
+            <span lang="en">Build my checklist</span><span lang="zh-Hant">建立我的清單</span>
+          </button>
+          <a class="btn btn-outline" href="#tasks"><span lang="en">See every step</span><span lang="zh-Hant">查看所有步驟</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="container">
+        <h2><span lang="en">Why a checklist and not a page</span><span lang="zh-Hant">為什麼是清單，而不是一個網頁</span></h2>
+        <div class="grid grid-3" style="margin-top:18px">
+          <div class="feature">
+            <div class="num">1</div>
+            <h3><span lang="en">The information is scattered</span><span lang="zh-Hant">資訊很分散</span></h3>
+            <p><span lang="en">Immigration, the university and the bank each hold one piece. Nobody has the full list, in order.</span><span lang="zh-Hant">移民署、學校與銀行各掌握一部分，沒有人有完整且有順序的清單。</span></p>
+          </div>
+          <div class="feature">
+            <div class="num">2</div>
+            <h3><span lang="en">It goes out of date</span><span lang="zh-Hant">資訊很快過期</span></h3>
+            <p><span lang="en">You find a post from 2023, in Chinese, and the office has moved. Here every task shows the day it was last checked.</span><span lang="zh-Hant">你找到的是 2023 年的中文貼文，而辦公室已經搬家。這裡每一項都標明最後查核日期。</span></p>
+          </div>
+          <div class="feature">
+            <div class="num">3</div>
+            <h3><span lang="en">One deadline is the law</span><span lang="zh-Hant">其中一個期限是法律規定</span></h3>
+            <p><span lang="en">The ARC has to be filed within 15 days of entry. A checklist that knows your arrival date can count that for you.</span><span lang="zh-Hant">居留證必須在入境後 15 天內提出申請。知道你抵達日期的清單才能替你倒數。</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Role → permission table -->
+    <div class="section" style="background:var(--bg-soft)">
+      <div class="container">
+        <h2><span lang="en">Who can do what</span><span lang="zh-Hant">角色與權限</span></h2>
+        <p class="muted"><span lang="en">Three signed-in roles, plus anyone passing by. The database enforces this, not the screen: a student simply cannot read another student's checklist, whatever they click.</span><span lang="zh-Hant">三種登入身分，加上一般訪客。這些規則由資料庫把關，而非僅靠畫面：學生無論怎麼點，都無法讀取其他學生的清單。</span></p>
+        <div class="panel table-wrap" style="margin-top:16px">
+          <table>
+            <thead><tr>
+              <th><span lang="en">Role</span><span lang="zh-Hant">角色</span></th>
+              <th><span lang="en">How you get it</span><span lang="zh-Hant">取得方式</span></th>
+              <th><span lang="en">What it lets you do</span><span lang="zh-Hant">可執行的操作</span></th>
+            </tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="chip grey"><span lang="en">Visitor</span><span lang="zh-Hant">訪客</span></span></td>
+                <td><span lang="en">Not signed in</span><span lang="zh-Hant">未登入</span></td>
+                <td><span lang="en">Read every published step in both languages. No checklist, no dates, nothing saved.</span><span lang="zh-Hant">以雙語閱讀所有已發佈步驟。沒有個人清單、沒有日期、不會儲存任何資料。</span></td>
+              </tr>
+              <tr>
+                <td><span class="chip green"><span lang="en">Student</span><span lang="zh-Hant">學生</span></span></td>
+                <td><span lang="en">Any new account</span><span lang="zh-Hant">任何新註冊帳號</span></td>
+                <td><span lang="en">Answer the five questions, get a dated checklist, tick steps off. Your progress is yours alone.</span><span lang="zh-Hant">回答五個問題、取得附日期的清單、逐項勾選。個人進度僅自己可見。</span></td>
+              </tr>
+              <tr>
+                <td><span class="chip amber"><span lang="en">Senior student</span><span lang="zh-Hant">學長姐</span></span></td>
+                <td><span lang="en">Granted by the office</span><span lang="zh-Hant">由國際處授予</span></td>
+                <td><span lang="en">Everything a student can do, plus write tips on a step. A tip is only published after the office approves it.</span><span lang="zh-Hant">學生的所有功能，另可為步驟撰寫提示。提示須經國際處核可後才會公開。</span></td>
+              </tr>
+              <tr>
+                <td><span class="chip"><span lang="en">Office</span><span lang="zh-Hant">國際處</span></span></td>
+                <td><span lang="en">Staff account</span><span lang="zh-Hant">職員帳號</span></td>
+                <td><span lang="en">Write the steps in both languages, publish them, approve tips, grant roles, and see how far the cohort has got — as counts, never one student's list.</span><span lang="zh-Hant">以雙語撰寫並發佈步驟、審核提示、授予角色，並以統計數字（而非個別清單）掌握整體進度。</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Public list of every step -->
+    <div class="section" id="tasks">
+      <div class="container">
+        <div class="panel-head">
+          <div>
+            <h2><span lang="en">Every step we publish</span><span lang="zh-Hant">我們發佈的所有步驟</span></h2>
+            <p class="muted" style="margin:0"><span lang="en">This is the content the office owns. Sign in and only the ones that apply to you will appear, with your dates.</span><span lang="zh-Hant">以下是國際處維護的內容。登入後只會顯示與你有關的項目，並帶入你的日期。</span></p>
+          </div>
+          <span class="chip" id="public-count"></span>
+        </div>
+        <div class="panel" id="scope-note" style="background:var(--bg-warm);box-shadow:none;margin-bottom:16px"></div>
+        <ul class="task-list" id="public-tasks"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THE FIVE QUESTIONS ============ -->
+  <section id="view-onboard" class="section" hidden>
+    <div class="container" style="max-width:620px">
+      <h1><span lang="en">Five questions</span><span lang="zh-Hant">五個問題</span></h1>
+      <p class="muted"><span lang="en">Nobody needs all forty steps. These five answers decide which ones are yours. You can change them later and the list is rebuilt.</span><span lang="zh-Hant">沒有人需要全部四十個步驟。這五個答案決定哪些屬於你。日後可隨時修改，清單會重新產生。</span></p>
+      <form class="panel" id="onboard-form" style="margin-top:18px"></form>
+      <button class="btn btn-primary btn-block" type="button" id="onboard-save">
+        <span lang="en">Build my checklist</span><span lang="zh-Hant">建立我的清單</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ MY CHECKLIST ============ -->
+  <section id="view-checklist" class="section" hidden>
+    <div class="container">
+      <div class="panel">
+        <div class="progress-head">
+          <div class="ring" id="ring"><span id="ring-num">0%</span></div>
+          <div style="flex:1;min-width:200px">
+            <h2 style="margin-bottom:2px" id="greeting"></h2>
+            <p class="muted small" style="margin:0" id="arrival-line"></p>
+          </div>
+          <button class="btn btn-outline btn-sm" type="button" id="redo-answers">
+            <span lang="en">Change my answers</span><span lang="zh-Hant">修改我的答案</span>
+          </button>
+        </div>
+      </div>
+      <div id="checklist-groups"></div>
+    </div>
+  </section>
+
+  <!-- ============ ONE STEP ============ -->
+  <section id="view-task" class="section" hidden>
+    <div class="container" style="max-width:720px">
+      <button class="btn btn-ghost btn-sm" type="button" id="back-to-list" style="padding-left:0">
+        ← <span lang="en">Back to my checklist</span><span lang="zh-Hant">返回清單</span>
+      </button>
+      <div id="task-detail"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="container">
+    <span><span lang="en">Landed · a student project for AI-Assisted Digital Product Development, Fu Jen Catholic University.</span><span lang="zh-Hant">Landed ・ 輔仁大學 AI 輔助數位產品開發課程學生專題。</span></span>
+    <span>Candela Varón · F15381051</span>
+  </div>
+</footer>
+
+<div class="modal" id="auth-modal" hidden>
+  <div class="modal-box">
+    <button class="modal-close" type="button" data-close-auth aria-label="Close">&times;</button>
+    <h2 id="auth-title"><span lang="en">Sign in</span><span lang="zh-Hant">登入</span></h2>
+    <p class="muted small" id="auth-sub">
+      <span lang="en">Your checklist is saved to your account, so it follows you to your phone.</span>
+      <span lang="zh-Hant">清單會儲存在你的帳號中，手機上也看得到。</span>
+    </p>
+    <form id="auth-form">
+      <div class="field" id="field-name" hidden>
+        <label for="a-name"><span lang="en">Your name</span><span lang="zh-Hant">你的姓名</span></label>
+        <input type="text" id="a-name" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="a-email"><span lang="en">Email</span><span lang="zh-Hant">電子郵件</span></label>
+        <input type="email" id="a-email" required autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="a-pass"><span lang="en">Password</span><span lang="zh-Hant">密碼</span></label>
+        <input type="password" id="a-pass" required minlength="8" autocomplete="current-password">
+        <p class="help" id="pass-help" hidden><span lang="en">At least 8 characters.</span><span lang="zh-Hant">至少 8 個字元。</span></p>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit" id="auth-submit">
+        <span lang="en">Sign in</span><span lang="zh-Hant">登入</span>
+      </button>
+    </form>
+    <p class="small center" style="margin:14px 0 0">
+      <button class="btn btn-ghost btn-sm" type="button" data-mode="signup"><span lang="en">Create an account</span><span lang="zh-Hant">註冊新帳號</span></button>
+      <button class="btn btn-ghost btn-sm" type="button" data-mode="signin" hidden><span lang="en">I already have one</span><span lang="zh-Hant">我已有帳號</span></button>
+    </p>
+    <div class="panel" style="margin:16px 0 0;background:var(--bg-soft);box-shadow:none">
+      <h3 style="font-family:var(--font);font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)">
+        <span lang="en">Demo accounts</span><span lang="zh-Hant">示範帳號</span>
+      </h3>
+      <p class="small muted" style="margin-bottom:8px">
+        <span lang="en">For the class demo — one per role, password <code>landed-demo-2026</code>.</span>
+        <span lang="zh-Hant">課堂示範用，每個角色一組，密碼為 <code>landed-demo-2026</code>。</span>
+      </p>
+      <div class="choices" id="demo-accounts"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="/assets/js/supabase-config.js"></script>
+<script src="/db.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
