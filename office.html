@@ -35,150 +35,359 @@
 <main class="section">
   <div class="container">
 
+    <!-- ============ SIGN IN ============ -->
     <section id="gate" class="panel" style="max-width:460px;margin:40px auto" hidden>
       <h2 id="gate-title">Office sign-in</h2>
-      <p class="muted small" id="gate-note">This area is for the international office. Students and senior students do not see it.</p>
+      <p class="muted small" id="gate-note">
+        This area is for the international office. Students and senior students never see it.
+      </p>
       <form id="gate-form">
         <div class="field">
           <label for="g-email">Email</label>
           <input type="email" id="g-email" required autocomplete="email">
         </div>
-        <div class="field">
+        <div class="field" id="g-pass-field">
           <label for="g-pass">Password</label>
-          <input type="password" id="g-pass" required autocomplete="current-password">
+          <div class="password-field">
+            <input type="password" id="g-pass" required autocomplete="current-password">
+            <button type="button" class="reveal" id="g-reveal" aria-label="Show password" aria-pressed="false"></button>
+          </div>
         </div>
-        <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+        <button class="btn btn-primary btn-block" type="submit" id="gate-submit">Sign in</button>
       </form>
+      <p class="auth-links">
+        <button type="button" class="linklike" id="forgot">Forgot your password?</button>
+        <button type="button" class="linklike" id="back-to-signin" hidden>Back to sign in</button>
+      </p>
       <p class="small muted" style="margin:14px 0 0">
         Class demo: <code>landed.office@demo.fju.edu.tw</code> · <code>landed-demo-2026</code>
       </p>
     </section>
 
-    <section id="denied" class="panel" style="max-width:520px;margin:40px auto" hidden>
+    <!-- ============ SIGNED IN, BUT NOT STAFF ============ -->
+    <section id="denied" class="panel" style="max-width:540px;margin:40px auto" hidden>
       <h2>Not for this account</h2>
-      <p class="muted">You are signed in, but your role is <strong id="denied-role"></strong>. Only the office can open the back office. Authentication answers “who are you?”; authorisation answers “what are you allowed to do?” — and the answer here is no.</p>
+      <p class="muted">
+        You are signed in, but your role is <strong id="denied-role"></strong>. Only the office can open
+        the back office. Authentication answers “who are you?”; authorisation answers “what are you
+        allowed to do?” — and here the answer is no.
+      </p>
+      <p class="muted small">
+        The same answer comes from the database: even with this page open, every query for content you
+        may not touch comes back empty.
+      </p>
       <a class="btn btn-primary" href="/">Back to my checklist</a>
     </section>
 
+    <!-- ============ THE BACK OFFICE ============ -->
     <section id="office" hidden>
-      <h1 style="margin-bottom:4px">Office</h1>
-      <p class="muted">The part that keeps everything true: the content, the tips, the roles and the record of every change.</p>
+      <div class="panel-head" style="margin-bottom:6px">
+        <div>
+          <h1 style="margin-bottom:2px">Office</h1>
+          <p class="muted" style="margin:0">
+            The part that keeps everything true: the content, the tips, the roles, and the record of
+            every change.
+          </p>
+        </div>
+      </div>
 
-      <nav class="tabs" style="margin-top:20px">
+      <div class="stats mk-stats" id="kpis"></div>
+
+      <nav class="tabs" id="tabs">
         <button class="tab-btn" type="button" data-tab="tab-steps" aria-selected="true">Steps</button>
         <button class="tab-btn" type="button" data-tab="tab-tips">Tips <span class="chip amber" id="tips-badge" hidden>0</span></button>
-        <button class="tab-btn" type="button" data-tab="tab-people">People</button>
+        <button class="tab-btn" type="button" data-tab="tab-people">People <span class="chip amber" id="people-badge" hidden>0</span></button>
         <button class="tab-btn" type="button" data-tab="tab-cohort">Cohort progress</button>
         <button class="tab-btn" type="button" data-tab="tab-log">Activity log</button>
       </nav>
 
-      <!-- Steps -->
+      <!-- ---------------- STEPS ---------------- -->
       <div id="tab-steps">
+
+        <!-- editor -->
         <div class="panel">
           <div class="panel-head">
             <div>
-              <h2 id="editor-title">Edit a step</h2>
-              <p class="muted small" style="margin:0">One record holds both languages. You cannot publish with one side empty — that is how the Chinese version stops going stale.</p>
+              <h2 id="editor-title">Add a step</h2>
+              <p class="muted small" style="margin:0">
+                One record holds both languages. A step cannot be published with one side empty — that is
+                how the Chinese version stops going stale.
+              </p>
             </div>
-            <button class="btn btn-ghost btn-sm" type="button" id="editor-cancel" hidden>Cancel</button>
+            <div class="row-actions">
+              <span class="chip grey" id="draft-note" hidden>draft saved</span>
+              <button class="btn btn-ghost btn-sm" type="button" id="editor-reset" hidden>Cancel</button>
+            </div>
           </div>
+
           <form id="step-form">
             <div class="grid grid-2">
-              <div class="field"><label for="f-title-en">Title (English)</label><input type="text" id="f-title-en" required></div>
-              <div class="field"><label for="f-title-zh">標題（中文）</label><input type="text" id="f-title-zh" required></div>
-              <div class="field"><label for="f-body-en">What to do (English)</label><textarea id="f-body-en"></textarea></div>
-              <div class="field"><label for="f-body-zh">說明（中文）</label><textarea id="f-body-zh"></textarea></div>
-              <div class="field"><label for="f-bring-en">Take with you (English)</label><input type="text" id="f-bring-en"></div>
-              <div class="field"><label for="f-bring-zh">需攜帶（中文）</label><input type="text" id="f-bring-zh"></div>
+              <div class="field">
+                <label for="f-title-en">Title (English) *</label>
+                <input type="text" id="f-title-en" required maxlength="120">
+              </div>
+              <div class="field">
+                <label for="f-title-zh">標題（中文）*</label>
+                <input type="text" id="f-title-zh" required maxlength="120">
+              </div>
+              <div class="field">
+                <label for="f-body-en">What to do (English)</label>
+                <textarea id="f-body-en" rows="4"></textarea>
+              </div>
+              <div class="field">
+                <label for="f-body-zh">說明（中文）</label>
+                <textarea id="f-body-zh" rows="4"></textarea>
+              </div>
+              <div class="field">
+                <label for="f-bring-en">Take with you (English)</label>
+                <input type="text" id="f-bring-en" maxlength="200">
+              </div>
+              <div class="field">
+                <label for="f-bring-zh">需攜帶（中文）</label>
+                <input type="text" id="f-bring-zh" maxlength="200">
+              </div>
             </div>
+
             <div class="grid grid-3">
-              <div class="field"><label for="f-category">Category</label><select id="f-category"></select></div>
+              <div class="field">
+                <label for="f-category">Category</label>
+                <select id="f-category"></select>
+              </div>
               <div class="field">
                 <label for="f-scope">Scope</label>
                 <select id="f-scope">
                   <option value="national">National law — any university</option>
                   <option value="campus">Fu Jen only</option>
                 </select>
-                <p class="help">The national steps are the ones a second university reuses unchanged.</p>
+                <p class="help">The national steps are what a second university reuses unchanged.</p>
+              </div>
+              <div class="field">
+                <label for="f-status">Status</label>
+                <select id="f-status">
+                  <option value="published">Published</option>
+                  <option value="draft">Draft</option>
+                </select>
               </div>
               <div class="field">
                 <label for="f-offset">Due, in days after landing</label>
                 <input type="number" id="f-offset" min="0" max="365" value="7">
-                <p class="help">Saved as an offset, never as a fixed date: “15 days after entry” becomes each student's own date.</p>
+                <p class="help">Saved as an offset, never a fixed date.</p>
               </div>
-              <div class="field"><label for="f-status">Status</label>
-                <select id="f-status"><option value="published">Published</option><option value="draft">Draft</option></select>
+              <div class="field">
+                <label for="f-requires">Needs this step first</label>
+                <select id="f-requires"></select>
+                <p class="help">The step stays locked until that one is done.</p>
+              </div>
+              <div class="field">
+                <label for="f-audience">Who sees it</label>
+                <select id="f-audience"></select>
+                <p class="help">Matched against the five answers.</p>
               </div>
             </div>
+
             <div class="field">
-              <label><input type="checkbox" id="f-legal" style="width:auto;margin-right:7px">This is a legal deadline</label>
+              <label class="inline-check">
+                <input type="checkbox" id="f-legal"> This is a legal deadline
+              </label>
             </div>
-            <button class="btn btn-primary" type="submit" id="step-save">Save and mark checked today</button>
+
+            <div class="row-actions">
+              <button class="btn btn-primary" type="submit" id="step-save">Save and mark checked today</button>
+              <button class="btn btn-outline" type="button" id="preview-toggle">Preview as a student</button>
+            </div>
           </form>
+
+          <div id="preview" hidden></div>
         </div>
 
+        <!-- list -->
         <div class="panel">
-          <div class="panel-head"><h2>Published steps</h2><span class="chip" id="steps-count"></span></div>
+          <div class="panel-head">
+            <div>
+              <h2>The checklist content</h2>
+              <p class="muted small" style="margin:0">Drag-free reordering: the arrows set the order students see.</p>
+            </div>
+            <span class="result-count" id="steps-count"></span>
+          </div>
+
+          <div class="toolbar">
+            <div class="search">
+              <input type="search" id="s-search" placeholder="Search a step, in either language…">
+            </div>
+            <select id="s-category"><option value="">All categories</option></select>
+            <select id="s-scope">
+              <option value="">National and campus</option>
+              <option value="national">National law only</option>
+              <option value="campus">Fu Jen only</option>
+            </select>
+            <select id="s-status">
+              <option value="">Published and drafts</option>
+              <option value="published">Published only</option>
+              <option value="draft">Drafts only</option>
+            </select>
+            <button class="btn btn-outline btn-sm" type="button" id="s-clear">Clear</button>
+            <span class="spacer"></span>
+            <button class="btn btn-outline btn-sm" type="button" id="s-export">Export CSV</button>
+          </div>
+
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Step</th><th>Category</th><th>Scope</th><th>Due</th><th>Who sees it</th><th>Last checked</th><th>Status</th><th></th></tr></thead>
+              <thead><tr>
+                <th>Order</th><th>Step</th><th>Category</th><th>Scope</th><th>Due</th>
+                <th>Who sees it</th><th>Last checked</th><th>Status</th><th></th>
+              </tr></thead>
               <tbody id="steps-rows"></tbody>
             </table>
           </div>
         </div>
+
+        <!-- import -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Load content from a spreadsheet</h2>
+              <p class="muted small" style="margin:0">
+                Forty verified steps in two languages is the real work. Write them in a spreadsheet, check
+                them here, and only then import: every row is validated before anything is written.
+              </p>
+            </div>
+            <button class="btn btn-outline btn-sm" type="button" id="csv-template">Download the template</button>
+          </div>
+          <div class="import-row">
+            <input type="file" id="csv-file" accept=".csv,text/csv">
+            <button class="btn btn-primary btn-sm" type="button" id="csv-import" disabled>Import the valid rows</button>
+          </div>
+          <div id="csv-report" class="import-report" hidden></div>
+        </div>
       </div>
 
-      <!-- Tips -->
+      <!-- ---------------- TIPS ---------------- -->
       <div id="tab-tips" hidden>
         <div class="panel">
           <div class="panel-head">
-            <div><h2>Tips waiting for approval</h2>
-            <p class="muted small" style="margin:0">Senior students know the tricks. Nothing they write reaches a student until the office says yes.</p></div>
+            <div>
+              <h2>Tips from senior students</h2>
+              <p class="muted small" style="margin:0">
+                They know the tricks. Nothing they write reaches a student until the office says yes.
+              </p>
+            </div>
+            <div class="toolbar" style="margin:0">
+              <select id="t-status">
+                <option value="pending">Waiting for me</option>
+                <option value="">All</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
           </div>
           <div id="tips-list"></div>
         </div>
       </div>
 
-      <!-- People -->
+      <!-- ---------------- PEOPLE ---------------- -->
       <div id="tab-people" hidden>
+        <div class="panel" id="requests-panel" hidden>
+          <div class="panel-head">
+            <div>
+              <h2>Asking to become a senior student</h2>
+              <p class="muted small" style="margin:0">
+                A student cannot promote themselves. The request writes a date; only you write the role.
+              </p>
+            </div>
+          </div>
+          <div id="requests-list"></div>
+        </div>
+
         <div class="panel">
           <div class="panel-head">
-            <div><h2>People</h2>
-            <p class="muted small" style="margin:0">Every new account starts as a student. The office is the only one who can turn somebody into a senior student or into staff.</p></div>
+            <div>
+              <h2>People</h2>
+              <p class="muted small" style="margin:0">
+                Every new account starts as a student. Only the office can make somebody a senior student
+                or staff — and every change of role is written to the log.
+              </p>
+            </div>
+            <span class="result-count" id="people-count"></span>
+          </div>
+          <div class="toolbar">
+            <div class="search">
+              <input type="search" id="p-search" placeholder="Search a name or an email…">
+            </div>
+            <select id="p-role">
+              <option value="">All roles</option>
+              <option value="student">Students</option>
+              <option value="senior">Senior students</option>
+              <option value="staff">Office</option>
+            </select>
+            <span class="spacer"></span>
+            <button class="btn btn-outline btn-sm" type="button" id="p-export">Export CSV</button>
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Arrived</th><th>Change role</th></tr></thead>
+              <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Arrived</th><th>Joined</th><th>Change role</th></tr></thead>
               <tbody id="people-rows"></tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- Cohort -->
+      <!-- ---------------- COHORT ---------------- -->
       <div id="tab-cohort" hidden>
         <div class="panel">
           <div class="panel-head">
-            <div><h2>How far the cohort has got</h2>
-            <p class="muted small" style="margin:0">Counts only. A student's own checklist is private — the database will not hand it over, not even here.</p></div>
-            <button class="btn btn-outline btn-sm" type="button" id="cohort-refresh">Refresh</button>
+            <div>
+              <h2>How far the cohort has got</h2>
+              <p class="muted small" style="margin:0">
+                Counts only. One student's checklist is private — the database will not hand it over, not
+                even here. What this is for: finding the step where everybody gets stuck.
+              </p>
+            </div>
+            <div class="row-actions">
+              <button class="btn btn-outline btn-sm" type="button" id="c-export">Export CSV</button>
+              <button class="btn btn-outline btn-sm" type="button" id="c-refresh">Refresh</button>
+            </div>
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Step</th><th>On someone's list</th><th>Done</th><th>Progress</th></tr></thead>
+              <thead><tr><th>Step</th><th>On someone's list</th><th>Done</th><th>Still open</th><th>Progress</th></tr></thead>
               <tbody id="cohort-rows"></tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- Log -->
+      <!-- ---------------- LOG ---------------- -->
       <div id="tab-log" hidden>
         <div class="panel">
           <div class="panel-head">
-            <div><h2>Activity log</h2>
-            <p class="muted small" style="margin:0">Who changed what, and when. Written by the database itself, so it cannot be edited from this screen.</p></div>
-            <button class="btn btn-outline btn-sm" type="button" id="log-refresh">Refresh</button>
+            <div>
+              <h2>Activity log</h2>
+              <p class="muted small" style="margin:0">
+                Who changed what, and when, with the old value and the new one. Written by the database
+                itself, so it cannot be edited from this screen — not even by the office.
+              </p>
+            </div>
+            <div class="row-actions">
+              <button class="btn btn-outline btn-sm" type="button" id="l-export">Export CSV</button>
+              <button class="btn btn-outline btn-sm" type="button" id="l-refresh">Refresh</button>
+            </div>
+          </div>
+          <div class="toolbar">
+            <select id="l-action">
+              <option value="">All actions</option>
+              <option value="CREATE">Created</option>
+              <option value="UPDATE">Updated</option>
+              <option value="DELETE">Deleted</option>
+            </select>
+            <select id="l-table">
+              <option value="">Everything</option>
+              <option value="landed_tasks">Steps</option>
+              <option value="landed_tips">Tips</option>
+              <option value="landed_profiles">Roles</option>
+            </select>
+            <select id="l-actor"><option value="">Anybody</option></select>
+            <span class="spacer"></span>
+            <span class="result-count" id="log-count"></span>
           </div>
           <div class="table-wrap">
             <table>

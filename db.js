@@ -70,6 +70,10 @@
     });
   }
   function signOut() { return client.auth.signOut(); }
+  function resetPassword(email) {
+    return client.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/office" });
+  }
+  function updatePassword(pw) { return client.auth.updateUser({ password: pw }); }
   function getSession() { return client.auth.getSession(); }
   function onAuthChange(cb) { return client.auth.onAuthStateChange(cb); }
   function myProfile(uid) { return client.from("landed_profiles").select("*").eq("id", uid).maybeSingle(); }
@@ -81,6 +85,23 @@
   }
   function createTask(row) { return client.from("landed_tasks").insert(row).select().single(); }
   function updateTask(id, row) { return client.from("landed_tasks").update(row).eq("id", id).select().single(); }
+  function deleteTask(id) { return client.from("landed_tasks").delete().eq("id", id); }
+
+  // Reordering: two rows swap their sort_order, written in one go.
+  function saveOrder(pairs) {
+    return Promise.all(pairs.map(function (p) {
+      return client.from("landed_tasks").update({ sort_order: p.sort_order }).eq("id", p.id);
+    }));
+  }
+
+  // Bulk import. Rows with a code that already exists are updated, the rest
+  // are inserted — the office writes the content in a spreadsheet and loads
+  // it here, instead of typing forty steps twice.
+  function importTasks(rows) {
+    return client.from("landed_tasks")
+      .upsert(rows, { onConflict: "code" })
+      .select("code");
+  }
 
   /* ---------- my checklist ---------- */
   function onboard(arrival, answers) {
@@ -110,11 +131,15 @@
   function listPeople() {
     return client.from("landed_profiles").select("*").order("created_at", { ascending: true });
   }
-  function setRole(id, role) { return client.from("landed_profiles").update({ role: role }).eq("id", id); }
+  function setRole(id, role) {
+    return client.from("landed_profiles")
+      .update({ role: role, senior_requested_at: null }).eq("id", id);
+  }
+  function requestSenior(note) { return client.rpc("rpc_landed_request_senior", { p_note: note || null }); }
   function taskStats() { return client.rpc("landed_task_stats"); }
   function listAudit(limit) {
     return client.from("audit_log").select("*")
-      .in("table_name", ["landed_tasks", "landed_tips"])
+      .in("table_name", ["landed_tasks", "landed_tips", "landed_profiles"])
       .order("created_at", { ascending: false }).limit(limit || 60);
   }
 
@@ -124,6 +149,8 @@
     signIn: signIn, signUp: signUp, signOut: signOut, getSession: getSession,
     onAuthChange: onAuthChange, myProfile: myProfile, saveName: saveName,
     listTasks: listTasks, createTask: createTask, updateTask: updateTask,
+    deleteTask: deleteTask, saveOrder: saveOrder, importTasks: importTasks,
+    resetPassword: resetPassword, updatePassword: updatePassword, requestSenior: requestSenior,
     onboard: onboard, tick: tick, myProgress: myProgress,
     listTips: listTips, addTip: addTip, reviewTip: reviewTip,
     listPeople: listPeople, setRole: setRole, taskStats: taskStats, listAudit: listAudit

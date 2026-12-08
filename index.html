@@ -166,6 +166,25 @@
         </div>
       </div>
       <div id="checklist-groups"></div>
+
+      <!-- A student can ask to become a senior student. They cannot grant it. -->
+      <div class="panel" id="senior-ask" hidden style="margin-top:22px;background:var(--bg-warm)">
+        <h3 style="margin-top:0"><span lang="en">Been here a while?</span><span lang="zh-Hant">已經在這裡一段時間了嗎？</span></h3>
+        <p class="muted small">
+          <span lang="en">Senior students write the tips under each step — the queue at immigration, the counter that only takes cash. The office reads them before students see them.</span>
+          <span lang="zh-Hant">學長姐會在每個步驟下方撰寫提示，例如移民署的排隊時段、只收現金的櫃台。這些提示須經國際處審核後才會公開。</span>
+        </p>
+        <div class="field">
+          <label for="senior-note"><span lang="en">Anything you want to add (optional)</span><span lang="zh-Hant">想補充的說明（選填）</span></label>
+          <input type="text" id="senior-note" maxlength="160" placeholder="I arrived in 2025 and did the ARC twice…">
+        </div>
+        <button class="btn btn-outline" type="button" id="senior-ask-btn">
+          <span lang="en">Ask to write tips</span><span lang="zh-Hant">申請撰寫提示</span>
+        </button>
+        <p class="mk-pending small" id="senior-pending" hidden style="margin-top:12px">
+          <span lang="en">Asked. The office will have a look.</span><span lang="zh-Hant">已送出申請，國際處會進行審核。</span>
+        </p>
+      </div>
     </div>
   </section>
 

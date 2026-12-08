@@ -151,6 +151,17 @@
     go(state.profile && state.profile.onboarded_at ? "list" : "onboard");
   });
   $("redo-answers").addEventListener("click", function () { go("onboard"); });
+  $("senior-ask-btn").addEventListener("click", function () {
+    var btn = this; btn.disabled = true;
+    DB.requestSenior($("senior-note").value).then(function (res) {
+      if (res.error) { btn.disabled = false; return fail(res.error); }
+      toast(lang() === "zh" ? "已送出，等待國際處審核。" : "Asked. The office will have a look.");
+      return DB.myProfile(state.user.id).then(function (r) {
+        state.profile = r.data;
+        renderChecklist();
+      });
+    });
+  });
   $("back-to-list").addEventListener("click", function () { go("list"); });
 
   /* ---------- session ---------- */
@@ -369,6 +380,20 @@
         '<span class="chip grey">' + g.items.length + "</span></h3>" +
         '<ul class="task-list">' + g.items.map(function (x) { return taskRow(x.t, x.p); }).join("") + "</ul></div>";
     }).join("") : '<p class="empty">' + bi("Answer the five questions to build your checklist.", "回答五個問題以建立清單。") + "</p>";
+
+    // Asking to become a senior student: the button writes a request,
+    // never the role. Only the office can grant it.
+    var ask = $("senior-ask");
+    if (ask) {
+      var isStudent = state.role === "student";
+      ask.hidden = !isStudent;
+      if (isStudent) {
+        var asked = Boolean(state.profile && state.profile.senior_requested_at);
+        $("senior-pending").hidden = !asked;
+        $("senior-ask-btn").disabled = asked;
+        $("senior-note").disabled = asked;
+      }
+    }
 
     $("checklist-groups").querySelectorAll("[data-open]").forEach(function (el) {
       el.addEventListener("click", function () { go("task=" + encodeURIComponent(el.getAttribute("data-open"))); });
