@@ -57,13 +57,23 @@
           </button>
           <a class="btn btn-outline" href="#tasks"><span lang="en">See every step</span><span lang="zh-Hant">查看所有步驟</span></a>
         </div>
+        <div class="hero-facts">
+          <div><b>16</b><span lang="en">steps, kept up to date</span><span lang="zh-Hant">個步驟，持續更新</span></div>
+          <div><b>2</b><span lang="en">languages, in one record</span><span lang="zh-Hant">種語言，同一筆資料</span></div>
+          <div><b>15</b><span lang="en">days to file your ARC</span><span lang="zh-Hant">天內必須申請居留證</span></div>
+          <div><b>5</b><span lang="en">questions, then it is yours</span><span lang="zh-Hant">個問題，清單就是你的</span></div>
+        </div>
       </div>
     </div>
 
     <div class="section">
       <div class="container">
-        <h2><span lang="en">Why a checklist and not a page</span><span lang="zh-Hant">為什麼是清單，而不是一個網頁</span></h2>
-        <div class="grid grid-3" style="margin-top:18px">
+        <div class="section-head rise">
+          <span class="eyebrow"><span lang="en">The problem</span><span lang="zh-Hant">問題所在</span></span>
+          <h2><span lang="en">Why a checklist and not a page</span><span lang="zh-Hant">為什麼是清單，而不是一個網頁</span></h2>
+          <p><span lang="en">Everything below already exists somewhere. What does not exist is the order, the dates, and knowing whether it is still true.</span><span lang="zh-Hant">以下的資訊其實都已經存在某個角落，真正缺少的是順序、日期，以及「現在是否仍然正確」。</span></p>
+        </div>
+        <div class="grid grid-3 rise">
           <div class="feature">
             <div class="num">1</div>
             <h3><span lang="en">The information is scattered</span><span lang="zh-Hant">資訊很分散</span></h3>
@@ -83,9 +93,41 @@
       </div>
     </div>
 
+    <!-- How it works, over a photograph -->
+    <div class="band">
+      <div class="container">
+        <span class="eyebrow"><span lang="en">How it works</span><span lang="zh-Hant">運作方式</span></span>
+        <h2><span lang="en">Answer once. Then open, do, tick, next.</span><span lang="zh-Hant">只要回答一次，之後就是打開、完成、勾選、下一步。</span></h2>
+        <p class="lead"><span lang="en">No account needed to read. Sign in only when you want the list to be yours, with your dates on it.</span><span lang="zh-Hant">閱讀不需要帳號。只有當你希望擁有專屬清單與日期時，才需要登入。</span></p>
+        <div class="steps-row">
+          <div class="step-mini">
+            <b>01</b>
+            <h4><span lang="en">Five questions</span><span lang="zh-Hant">五個問題</span></h4>
+            <p><span lang="en">When you land, your visa, degree or exchange, how you are funded, where you will live.</span><span lang="zh-Hant">抵達日期、簽證、學位或交換、經費來源、住宿地點。</span></p>
+          </div>
+          <div class="step-mini">
+            <b>02</b>
+            <h4><span lang="en">Your own list</span><span lang="zh-Hant">你的專屬清單</span></h4>
+            <p><span lang="en">Only the steps that apply to you, each with a real date counted from the day you arrive.</span><span lang="zh-Hant">只顯示與你有關的步驟，並以抵達日起算出真實日期。</span></p>
+          </div>
+          <div class="step-mini">
+            <b>03</b>
+            <h4><span lang="en">One step at a time</span><span lang="zh-Hant">一次一個步驟</span></h4>
+            <p><span lang="en">What to bring, before you go. Steps you cannot do yet stay grey, and say why.</span><span lang="zh-Hant">出發前先知道要帶什麼。尚未能辦理的步驟會變灰，並說明原因。</span></p>
+          </div>
+          <div class="step-mini">
+            <b>04</b>
+            <h4><span lang="en">Kept true</span><span lang="zh-Hant">持續維護</span></h4>
+            <p><span lang="en">The office owns the content, and every step shows the day it was last checked.</span><span lang="zh-Hant">內容由國際處維護，每個步驟都標示最後查核日期。</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Role → permission table -->
     <div class="section" style="background:var(--bg-soft)">
       <div class="container">
+        <span class="eyebrow"><span lang="en">Roles</span><span lang="zh-Hant">角色</span></span>
         <h2><span lang="en">Who can do what</span><span lang="zh-Hant">角色與權限</span></h2>
         <p class="muted"><span lang="en">Three signed-in roles, plus anyone passing by. The database enforces this, not the screen: a student simply cannot read another student's checklist, whatever they click.</span><span lang="zh-Hant">三種登入身分，加上一般訪客。這些規則由資料庫把關，而非僅靠畫面：學生無論怎麼點，都無法讀取其他學生的清單。</span></p>
         <div class="panel table-wrap" style="margin-top:16px">
@@ -153,7 +195,7 @@
   <!-- ============ MY CHECKLIST ============ -->
   <section id="view-checklist" class="section" hidden>
     <div class="container">
-      <div class="panel">
+      <div class="panel checklist-hero">
         <div class="progress-head">
           <div class="ring" id="ring"><span id="ring-num">0%</span></div>
           <div style="flex:1;min-width:200px">
@@ -203,7 +245,7 @@
 <footer class="site-foot">
   <div class="container">
     <span><span lang="en">Landed · a student project for AI-Assisted Digital Product Development, Fu Jen Catholic University.</span><span lang="zh-Hant">Landed ・ 輔仁大學 AI 輔助數位產品開發課程學生專題。</span></span>
-    <span>Candela Varón · F15381051</span>
+    <span>Candela Varón · F15381051<span class="credit">Photographs from Unsplash</span></span>
   </div>
 </footer>
 

@@ -9,6 +9,27 @@
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (v) { return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
   var bi = function (en, zh) { return '<span lang="en">' + en + '</span><span lang="zh-Hant">' + (zh || en) + "</span>"; };
+
+  /* A colour and a mark for each category, so the list reads at a glance. */
+  var CAT_CLASS = {
+    "Immigration": "cat-immigration", "University": "cat-university", "Money": "cat-money",
+    "Daily life": "cat-daily", "Health": "cat-health", "Settling in": "cat-settling"
+  };
+  var CAT_ICON = {
+    "Immigration": '<path d="M5 3h14v18H5z"/><path d="M9 7h6M9 11h6M9 15h3"/>',
+    "University": '<path d="m2 8 10-5 10 5-10 5z"/><path d="M6 10.5V16c3 2.2 9 2.2 12 0v-5.5"/>',
+    "Money": '<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2s1 1.7 3 2 3 1 3 2.1-1.3 1.9-3 1.9c-1.4 0-2.6-.6-3-1.5M12 6v2M12 16v2"/>',
+    "Daily life": '<rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M8 21l1.5-4M16 21l-1.5-4"/>',
+    "Health": '<path d="M12 21s-7-4.7-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.3-7 10-7 10Z"/>',
+    "Settling in": '<path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'
+  };
+  function catClass(c) { return CAT_CLASS[c] || "cat-settling"; }
+  function catIcon(c) {
+    return '<span class="cat-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+      'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+      (CAT_ICON[c] || CAT_ICON["Settling in"]) + "</svg></span>";
+  }
+
   var cat = function (c) { return bi(esc(c), esc((DB.CATEGORY_ZH || {})[c] || c)); };
 
   var state = {
@@ -272,8 +293,8 @@
            " 個屬於輔仁大學。其他學校可直接沿用全國層，只需自行撰寫那 " + own + " 個校內步驟。") +
       "</p>";
     $("public-tasks").innerHTML = rows.map(function (t) {
-      return '<li><div class="task" style="cursor:default">' +
-        '<div class="tick" style="border-style:dashed"></div>' +
+      return '<li><div class="task ' + catClass(t.category) + '" style="cursor:default">' +
+        catIcon(t.category) +
         '<div class="task-body">' +
           '<span class="t-title">' + bi(esc(t.title_en), esc(t.title_zh)) + "</span>" +
           '<div class="t-meta">' +
@@ -403,7 +424,7 @@
   function taskRow(t, p) {
     var locked = isLocked(t), done = p.status === "done";
     var n = daysUntil(p.due_date);
-    var cls = "task" + (done ? " done" : "") + (locked ? " locked" : "");
+    var cls = "task " + catClass(t.category) + (done ? " done" : "") + (locked ? " locked" : "");
     var dueCls = n !== null && n < 0 ? " late" : (n !== null && n <= 3 ? " soon" : "");
     return '<li><button class="' + cls + '" type="button" data-open="' + esc(t.code) + '">' +
       '<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>' +
@@ -429,6 +450,10 @@
     });
 
     box.innerHTML =
+      '<div class="detail-banner ' + catClass(t.category) + '">' +
+        catIcon(t.category) +
+        '<b style="margin-left:12px">' + cat(t.category) + "</b>" +
+      "</div>" +
       '<div class="detail-head">' +
         '<span class="chip grey">' + cat(t.category) + "</span>" +
         scopeChip(t.scope) +
@@ -496,6 +521,20 @@
       });
     }
   }
+
+  /* ---------- fade sections in as they arrive ----------
+     Position-based rather than IntersectionObserver: the sections of this
+     page are tall, and the observer does not fire reliably on them. */
+  function rise() {
+    var h = window.innerHeight || 800;
+    document.querySelectorAll(".rise").forEach(function (el) {
+      if (el.getBoundingClientRect().top < h - 60) el.classList.add("in");
+    });
+  }
+  ["scroll", "resize", "load", "hashchange"].forEach(function (e) {
+    window.addEventListener(e, rise, { passive: true });
+  });
+  setTimeout(rise, 80);
 
   /* ---------- start ---------- */
   Promise.all([loadTasks(), loadTips()]).then(function () {
